@@ -724,9 +724,11 @@ class Player
 				switch (evt.key) {
 				case 'ArrowLeft': case 'PageUp':
 					this.PageNumber = 'prev';
+					evt.preventDefault();
 					break;
 				case 'ArrowRight': case 'PageDown':
 					this.PageNumber = 'next';
+					evt.preventDefault();
 					break;
 				}
 			}
@@ -734,10 +736,10 @@ class Player
 				switch (evt.key) {
 				case 'Escape': case 'Home':
 					this.Overlay = 'menu';
+					evt.preventDefault();
 					break;
 				}
 			}
-			evt.preventDefault();
 		} catch(x) { }
 	}	// Key Handler
 }	// Player
