@@ -28,8 +28,8 @@ Args: (location.search||'?').substr(1).split('&').reduce((r,a) => {
 	return r;
 }, {}),
 
-loadScript: async function (src,attrs={})
-{	// 載入 JS
+loadScript: async function (src,attrs={}) {
+	// 載入 JS
 	const se=document.createElement("script"),
     	  rv=new Promise((or,oe)=>se.addEventListener("load",()=>or(se.value)));
 	for(let key in attrs) se.setAttribute(key,attrs[key]);
@@ -38,8 +38,7 @@ loadScript: async function (src,attrs={})
 	return (await rv)||se;
 },	// loadScript
 
-splitArgs: function (s, d=':')
-{
+splitArgs: function (s, d=':') {
 	let m=undefined, bf=[];
 	return s.split(d).reduce((r,v)=>{
 		if (m) {
@@ -57,8 +56,7 @@ splitArgs: function (s, d=':')
 },	// splitArgs
 handleArgs: (s, h) => s.split(';').filter((a)=>a).forEach((a)=>h(...Apps.splitArgs(a))),
 
-changeRoot: function (doc, url)
-{
+changeRoot: function (doc, url) {
 	url = (url.indexOf('://')<0) ? ((r)=>{
 		r.pathname = url.startsWith('/') ? url : (r.pathname.replace(/[^\/]*$/,'')+url.replace(/[^\/]*$/,''));
 		return r;
@@ -82,8 +80,7 @@ changeRoot: function (doc, url)
 	);
 },	// change root
 
-switchElement: function (elem)
-{
+switchElement: function (elem) {
 	elem = elem || event.target;
 	if (elem.dataset.se) {
 		let se=elem.dataset.se;
@@ -100,22 +97,21 @@ Apps.Ready = (() => {
 	return ps;
 })();
 
-class KeyFilter 
-{	// Format: A.B.C|D.E => (A and B and C) || (D and E) => [[A,B,C],[D,E]] {{{
+class KeyFilter {
+	// Format: A.B.C|D.E => (A and B and C) || (D and E) => [[A,B,C],[D,E]] {{{
 	constructor (s) { this.D = 'string'===typeof(s) ? s.split('|').map((v) => v.split('.')) : (s||[]) ; }
 	toString () { return this.D.map((a)=>a.join('.')).join('|'); }
-	matches (ks)
-	{
+	matches (ks) {
 		if (this.D.length > 0)
 			return this.D.reduce((r,a)=>(r || a.reduce((r,v)=>(r && (ks.indexOf(v)>=0)),true)),false);
 		else return true;
 	}
 }	// }}}
 
-class Content
-{	// 顯示頁面
-	constructor (e)
-	{	// e: 顯示區塊
+class Content {
+	// 顯示頁面
+	constructor (e) {
+		// e: 顯示區塊
 		this.E=e;
 		this.Keywords = {};
 		this.PageIndex = [];
@@ -148,8 +144,7 @@ class Content
 		Apps.E(`<link rel="stylesheet" href="${Apps.resolve("page.css")}"></link>`).join(document.head);
 	}	// constructor
 
-	async call_module (elem, mn, ...args)
-	{
+	async call_module (elem, mn, ...args) {
 		if (!mn) { // read module name from element
 			args = (elem.dataset.xl || elem.dataset.x).split(':');
 			mn = args.shift();
@@ -172,8 +167,8 @@ class Content
 	get Sections () // rv: [enabled sections]
 	{	return Array.from(this.E.querySelectorAll('section:not(.disabled)')); }
 
-	convertPageNumber (k) // k in [number>1, id_string, Element]
-	{	// rv: number>1
+	convertPageNumber (k) {
+		// k in [number>1, id_string, Element] => rv:number>1
 		if (k instanceof Element) return this.indexOf(k.id)+1;
 		if ('string' === typeof(k)) {
 			if (/^\d+$/.exec(k))
@@ -186,8 +181,8 @@ class Content
 		return k;
 	}	// convert page number
 
-	set PageNumber (v) // v in [number>1, id_string, Element]
-	{
+	set PageNumber (v) {
+		// v in [number>1, id_string, Element]
 		let pn=undefined,force=false;
 		switch (v) {
 		case 'next':
@@ -277,15 +272,15 @@ class Content
 	get PageNumber () // ret: number>1
 	{	return this.convertPageNumber(this.CurPage) || 1; }
 
-	set PlayMode (v) // v in [0:連續,1:滿框,2:分頁]
-	{
+	set PlayMode (v) {
+		// v in [0:連續,1:滿框,2:分頁]
 		const cl = this.E.classList;
 		cl.remove(... Array.from(cl).filter((n)=>n.startsWith('PlayMode_')));
 		cl.add(`PlayMode_${v}`);
 	}	// set play mode
 
-	get PlayMode () // ret in [0:連續,1:滿框,2:分頁]
-	{
+	get PlayMode () {
+		// ret in [0:連續,1:滿框,2:分頁]
 		let rv = Array.from(this.E.classList).find((n)=>n.startsWith('PlayMode_')) || "PlayMode_";
 		return rv.substring(9);
 	}	// get play mode
@@ -293,8 +288,8 @@ class Content
 
 class Player
 {	// Content + ...輔助工具列
-	constructor ()
-	{ 	// ## 初始化設定變數 {{{
+	constructor () {
+		// ## 初始化設定變數
 		this.Settings = {
 			Controls:[{value:""}],
 			FontScale:[{value:1.0}],
@@ -304,11 +299,9 @@ class Player
 			PageNumber:[{value:0}],
 			PlayMode:[{value:2}]
 		};
-	}	// constructor }}}
+	}	// constructor
 
-	async sync (pages)
-	{	// 頁面資料匯入更新同步 {{{
-
+	async sync (pages) { // 頁面資料匯入更新同步
 		(function (doc, bfe) { // 安裝待顯示的頁面 <...section> 
 			// doc: <div <...sections>|<...[data-template]>|<...[data-data]> > {{{
 			// 使用者介面輸入資料前處理
@@ -385,10 +378,9 @@ class Player
 				}
 				return rs;
 			}, "")+"</ol>";
-	}	// }}}
+	}	// sync
 
-	async init (args)
-	{	// init {{{
+	async init (args) {
 		// 蒐集待安裝的頁面
 		const pages=await (async function _cp_ (from, docs=document.createElement("div")) {
 			Array.from(from.querySelectorAll('[data-def]')).forEach((e)=>{
@@ -510,52 +502,46 @@ class Player
 
 		// 安裝頁面內容
 		this.sync(pages);
-	}	// init }}}
+	}	// init
 
 	// Settings Utility
-	setS (n, v)
-	{	// {{{
+	setS (n, v) {
 		console.assert(n in this.Settings, 'No Such Setting');
 		this.Settings[n].forEach((e)=>(e.value=v));
-	}	// }}}
-	bindS (n, c)
-	{	// {{{
+	}	// setS
+	bindS (n, c) {
 		console.assert(n in this.Settings, 'No Such Setting');
 		if (c) {
 			c.value = this.Settings[n][0].value;
 			this.Settings[n].push(c);
 		}
-	}	// }}}
-	unbindS (n, c)
-	{	// {{{
+	}	// bindS
+	unbindS (n, c) {
 		console.assert(n in this.Settings, 'No Such Setting');
 		if (c) this.Settings[n]=this.Settings[n].filter((e)=>c!==e);
-	}	// }}}
+	}	// unbindS
 
 	// this.PlayMode=this.V.PlayMode[0].value;
-	set PlayMode (v)
-	{	// {{{
+	set PlayMode (v) {
 		this.Content.PlayMode = v;
 		this.Content.PageNumber = 'refresh';
-	}	// }}}
+	}	// set PlayMode
 	get PlayMode () { return this.Content.PlayMode; }
 	set PageCount (v) { this.setS('PageCount',v); }
 	get PageCount () { return this.Settings.PageCount[0].value; }
-	set PageNumber (v)
-	{	// {{{
+	set PageNumber (v) {
 		this.Content.PageNumber=v;
 		this.setS('PageNumber', this.Content.PageNumber);
-	}	// }}}
+	}	// set PageNumber
 	get PageNumber ()	{ return this.Content.PageNumber; }
-	set FontScale (v)
-	{	// {{{
+	set FontScale (v) {
 		const DFS = ((w,h) => w*26>h*30 ? Math.floor(h/26) : Math.floor(w/30))(
 			window.innerWidth,
 			window.innerHeight
 		);
 		document.documentElement.style.setProperty('--base-font-size', `${DFS * v}px`);
 		this.setS('FontScale', v);
-	}	// }}}
+	}	// set FontScale
 	get FontScale ()	{ return this.Settings.FontScale[0].value; }
 	set Keywords (v)	{ this.setS('Keywords', this.Content.Keywords=v); }
 	get Keywords ()		{ return this.Settings.Keywords[0].value; }
@@ -563,25 +549,22 @@ class Player
 	get Filters ()		{ return this.Settings.Filters[0].value; }
 	set Controls (v)	{ this.setS('Controls', v); }
 	get Controls ()		{ return this.Settings.Controls[0].value; }
-	set Overlay (v)
-	{	// {{{
+	set Overlay (v) {
 		const CL=this.GC.querySelector('#overlay').classList;
 		CL.remove('menu','dialog');
 		for (let key of ['menu','dialog']) if (key===v) CL.add(key);
-	}	// }}}
-	get Overlay ()
-	{	// {{{
+	}	// set Overlay
+	get Overlay () {
 		const CL=this.GC.querySelector('#overlay').classList;
 		return CL.contains('menu') ? 'menu' : CL.contains('dialog') ? 'dialog' : undefined;
-	}	// }}}
+	}	// get Overlay
 
 	nop () { }
 
 	set (name, value) // set:SettingName:SettingValue
 	{	return this[name]=value; }
 
-	call (fn, ...args)
-	{
+	call (fn, ...args) {
 		try {
 			if (fn in Apps) return Apps[fn](...args);
 			let caller = Apps.E(event.target).trace('[data-h^="call"]');
@@ -589,21 +572,19 @@ class Player
 		} catch(x) { console.log(x); }
 	}	// call module or App functions
 
-	link (target, ...args)
-	{
+	link (target, ...args) {
 		args.unshift(target)
 		window.open(args.join(':'));
-	}
+	}	// link
 
-	go (target, dft_url)
-	{	// {{{
+	go (target, dft_url) {
 		if (document.querySelector(target))
 			return this.PageNumber=target;
 		else if (dft_url) location.replace(dft_url);
-	}	// }}}
+	}	// go
 
-	sw (TK)
-	{	// <.switch <data-h='sw:標籤'.current>... <data-case='標籤'.hide>...> {{{
+	sw (TK) {
+		// < <data-h='sw:標籤'.current>... <data-case='標籤'.hide>...>
 		let te=Apps.switchElement();
 		if (te==event.target) for (let i=event.target;i;i=i.parentNode)
 			if (i.querySelector(`[data-case="${TK}"]`)){ te=i; break; }
@@ -615,18 +596,16 @@ class Player
 			'[data-case]',
 			(e) => e.classList[e.dataset.case === TK ? 'remove' : 'add']('hide')
 		);
-	}	// }}}
+	}	// sw
 
-	async install (mn, ...args)
-	{	// {{{
+	async install (mn, ...args) {
 		const elem=Apps.E(event.target).trace('[data-h]');
 		ASSERT_THROW(elem, "container not exist");
 		if (args[0]!=='init') args.unshift('init');
 		await this.Content.call_module(elem, mn, args);
-	}	// }}}
+	}	// install
 
-	play (caption, mn, ...args)
-	{	// play:Caption:Module:(args)*:&this {{{
+	play (caption, mn, ...args) { // play:Caption:Module:(args)*:&this
 		// play('dom',document.getElementById(...),'Caption');
 		const VE = document.createElement("div");
 		let e = undefined;
@@ -644,12 +623,11 @@ class Player
 			// rv._EH_=EH;
 			rv.appendChild(VE);
 		})(this.GC.querySelector('#dialog'));
-	}	// }}}
+	}	// play
 
 	// speak('bonjour','fr');
 	// <span data-h='speak:&text:fr'>bonjour</span>
-	async speak (text, lang='en')
-	{	// {{{
+	async speak (text, lang='en') {
 		text=text.replaceAll(/[🔈]/g,'').split(/\s+/).filter((v)=>v).join(' ');
 		if ('speechSynthesis' in window) {
 			const utterance = new SpeechSynthesisUtterance(text);
@@ -657,19 +635,17 @@ class Player
 			utterance.rate = (lang.startsWith('ko')||lang.startsWith('ja')) ? 1.0 : 0.8;
 			speechSynthesis.speak (utterance);
 		} else alert('Speech Synthesis API not supported.');
-	}	// }}}
+	}	// speak
 
-	media (task, ...args)
-	{	// {{{
+	media (task, ...args) {
 		const
 			p = Apps.E(event.target).trace('section'),
 			m = p.querySelector('audio')||cpage.querySelector('video');
 		if (m[task]) m[task](...args);
 		console.log(task,m[task]);
-	}	// }}}
+	}	// media
 
-	filter (cmd)
-	{	// {{{
+	filter (cmd) {
 		if (cmd === 'add') {
 			//<div data-uid='Settings:Keywords'><span data-h='filter:add'>➕</span></div>
 			let flts=this.Filters;
@@ -680,17 +656,15 @@ class Player
 			location.replace(`?s=${(new KeyFilter(this.Filters)).toString()}`);
 			location.replace(`?s=${encodeFilter(this.Filters)}`);
 		}
-	}	// }}}
+	}	// filter
 
-	search (key)
-	{	// {{{
+	search (key) {
 		let ts = this.Content.E.querySelector(`section[data-ks~="${key}"]`);
 		if (ts) ts.click();
 		this.set('Overlay','none');
-	}	// }}}
+	}	// search
 
-	fullscreen (e)
-	{	// {{{
+	fullscreen (e) {
 		e = ({
 			"body": ()=>document.body,
 			"main": ()=>this.GC,
@@ -704,15 +678,14 @@ class Player
 		}
 		if ((!e) && document.fullscreenElement)
 			document.exitFullscreen(); // exit fullscreen mode
-	}	// }}}
+	}	// fullscreen
 
 	fold (e) {
 		const cl = e.parentNode.classList;
 		cl[cl.contains('fold')?'remove':'add']('fold');
-	}
+	}	// fold
 
-	_EH_ (evt)
-	{	// {{{
+	_EH_ (evt) {
 		for (let e=evt.target; e && e!==this.GC; e=e.parentNode){
 			if (e && e.dataset && e.dataset.h) {
 				let args = Apps.splitArgs(e.dataset.h,':'), cmd = args.shift();
@@ -744,20 +717,29 @@ class Player
 				break;
 			}
 		}
-	}	// }}}
-	_KH_ (evt)
-	{	// {{{
+	}	// Event Handler
+	_KH_ (evt) {
 		try {
-			if (evt.key === 'ArrowLeft')
-				this.PageNumber = 'prev';
-			else if (evt.key === 'ArrowRight')
-				this.PageNumber = 'next';
-			else if (evt.key === 'Escape')
-				this.Overlay = 'menu';
-			else return;
+			if ('control' in this.Controls) {
+				switch (evt.key) {
+				case 'ArrowLeft': case 'PageUp':
+					this.PageNumber = 'prev';
+					break;
+				case 'ArrowRight': case 'PageDown':
+					this.PageNumber = 'next';
+					break;
+				}
+			}
+			if ('aside' in this.Controls) {
+				switch (evt.key) {
+				case 'Escape': case 'Home':
+					this.Overlay = 'menu';
+					break;
+				}
+			}
 			evt.preventDefault();
 		} catch(x) { }
-	}	// }}}
+	}	// Key Handler
 }	// Player
 
 (async (Ps)=>{
