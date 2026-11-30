@@ -720,7 +720,7 @@ class Player
 	}	// Event Handler
 	_KH_ (evt) {
 		try {
-			if ('control' in this.Controls) {
+			if (this.Controls.indexOf('control')>=0) {
 				switch (evt.key) {
 				case 'ArrowLeft': case 'PageUp':
 					this.PageNumber = 'prev';
@@ -730,7 +730,7 @@ class Player
 					break;
 				}
 			}
-			if ('aside' in this.Controls) {
+			if (this.Controls.indexOf('aside')>=0) {
 				switch (evt.key) {
 				case 'Escape': case 'Home':
 					this.Overlay = 'menu';
