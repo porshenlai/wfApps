@@ -97,15 +97,11 @@ class MediaPlayback
 		if (ts===undefined || this.Updating) return;
 		this.Updating=true;
 		Array.from(this.E.querySelectorAll('[data-bt]')).forEach((e)=>{
-			let f = 'add';
-			if (e.dataset.bt==-1) e.dataset.bt=this.ME.duration;
-			if (ts >= e.dataset.bt) {
-				f = 'remove';
-				if (e.dataset.et) {
-					if (e.dataset.et==-1) e.dataset.et=this.ME.duration;
-					if (ts >= e.dataset.et) f = 'add';
-				}
-			}
+			let f = 'add',
+				t = e.parentNode.dataset.cycle ?
+					ts%parseFloat(e.parentNode.dataset.cycle) : ts ;
+			if (t >= e.dataset.bt)
+				f = (e.dataset.et && t >= e.dataset.et) ? 'add' : 'remove';
 			e.classList[f]('hide');
 		});
 		this.Updating=false;
