@@ -46,9 +46,9 @@ class MediaShot
 		this.TS = e.dataset.ts;
 		if (this.TS.endsWith('+')) {
 			this.TS = this.TS.substring(0, this.TS.length - 1);
-			this.Dur = this.S.reduce((r,e)=>r + parseInt(e.dataset.dur), 0);
+			this.Dur = this.S.reduce((r,e)=>r + parseFloat(e.dataset.dur), 0);
 		}
-		this.TS = parseInt(this.TS);
+		this.TS = parseFloat(this.TS);
 		this.lts = -1;
 	}	// }}}
 	tick (ts) { // ts: timestamp in seconds
@@ -60,7 +60,7 @@ class MediaShot
 			cur = this.S.find( (e) => (
 				e.dataset.dur <= 0 && (t - ts + this.lts) <= 0
 			) || (
-				(t -= parseInt(e.dataset.dur)) <= 0
+				(t -= parseFloat(e.dataset.dur)) <= 0
 			));
 		}
 		if (cur) {
@@ -474,7 +474,7 @@ SCRIPT.value = class extends Apps.mod_template
 				.reduce((r,l)=>{
 					let m=/\[\s*([^@]*)\s*(@\s*(.*)\s*)?\]/.exec(l);
 					if (m) {
-						if (m[2] && m[3]) r.lts=parseInt(m[3]);
+						if (m[2] && m[3]) r.lts=parseFloat(m[3]);
 						if (r.cs) r.p.appendChild(r.cs);
 						r.cs = document.createElement('div');
 						r.cs.classList.add("lyric");
