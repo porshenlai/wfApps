@@ -1,8 +1,10 @@
 (function(SCRIPT){
 
-//if (!document.head.querySelector('#ms_media'))
-//	Apps.E('<link id="ms_media" rel="stylesheet" href="/App/page_mplay.css"/>')
-//	.join(document.head);
+if (!document.head.querySelector('#ms_mplay')) Apps.E(`<style id='ms_mplay'>
+	.lyric { margin:8px; line-height:180%; }
+	.lyric .category { color:SkyBlue; }
+	.lyric .hint { color:silver; }
+`).join(document.head)
 
 class MediaShot
 {
@@ -453,34 +455,60 @@ SCRIPT.value = class extends Apps.mod_template
 		elem.classList.add('mod_mplay');
 
 		const ME=elem.querySelector('audio') || elem.querySelector('video');
-		const SE=elem.querySelector('[data-music-style]');
-		if (!SE) return;
-		((r)=>{
-			if (r.cs) r.p.appendChild(r.cs); delete r.cs;
-			r.p.dataset.musicStyle=SE.dataset.musicStyle;
-			const P=SE.parentNode; P.insertBefore(r.p,SE); P.removeChild(SE);
-		})(
-			SE.innerHTML.split('\n')
-			.map((l)=>l.trim())
-			.filter((l)=>l)
-			.reduce((r,l)=>{
-				let m=/\[\s*(.*)\s*(@\s*(.*)\s*)?\]/.exec(l)
-				if (m) {
-					if (r.cs) r.p.appendChild(r.cs);
-					r.cs = document.createElement('div');
-					r.cs.classList.add("lyric_section");
-					r.cs.dataset.T=m[2] ? parseInt(m[3]) : -1;
-					if (m[1]) {
-						r.cs.dataset.F=m[1];
-						r.cs.innerHTML += `<h4 class='hint'>${m[1]}</h4>`;
+		const SE=elem.querySelector('pre[data-music-style]');
+		if (SE)
+			((r)=>{
+				if (r.cs) r.p.appendChild(r.cs); delete r.cs;
+				r.p.dataset.musicStyle=SE.dataset.musicStyle;
+				const P=SE.parentNode; P.insertBefore(r.p,SE); P.removeChild(SE);
+				let ea=[];
+				for (let e=r.p.firstChild; e; e=e.nextSibling) ea.push(e);
+				for (let i=ea.length-2; i>=0; i--)
+					ea[i].dataset.et =
+						ea[i+1].dataset.bt != ea[i].dataset.bt ?
+						ea[i+1].dataset.bt : ea[i+1].dataset.et;
+			})(
+				SE.innerHTML.split('\n')
+				.map((l)=>l.trim())
+				.filter((l)=>l)
+				.reduce((r,l)=>{
+					let m=/\[\s*([^@]*)\s*(@\s*(.*)\s*)?\]/.exec(l);
+					if (m) {
+						if (m[2] && m[3]) r.lts=parseInt(m[3]);
+						if (r.cs) r.p.appendChild(r.cs);
+						r.cs = document.createElement('div');
+						r.cs.classList.add("lyric");
+						r.cs.dataset.bt = r.lts;
+						if (m[1]) {
+							r.cs.dataset.func = m[1];
+							r.cs.innerHTML += `<h4 class='category'>${m[1]}</h4>`;
+						}
+					} else
+						r.cs.innerHTML += (/\s*\(.*\)\s*/.exec(l))
+							? `<div class='hint'>${l}</div>`
+							: `<div>${l}</div>`
+					return r;
+				},{"p":document.createElement("div"),"lts":0})
+			); // convert lyric text to DOM
+		let last=-1;
+		let timer = setInterval(()=>{
+			let ts=ME.currentTime;
+			if (ts>last) {
+				Array.from(elem.querySelectorAll('[data-bt]')).forEach((e)=>{
+					let f = 'add';
+					if (e.dataset.bt==-1) e.dataset.bt=ME.duration;
+					if (ts >= e.dataset.bt) {
+						f = 'remove';
+						if (e.dataset.et) {
+							if (e.dataset.et==-1) e.dataset.et=ME.duration;
+							if (ts >= e.dataset.et) f = 'add';
+						}
 					}
-				} else
-					r.cs.innerHTML += (/\s*\(.*\)\s*/.exec(l))
-						? `<div class='hint'>${l}</div>`
-						: `<div>${l}</div>`
-				return r;
-			},{"p":document.createElement("div")})
-		);
+					e.classList[f]('hide');
+				});
+			}
+			last=ts;
+		},500);
 	}	// init
 
 };
