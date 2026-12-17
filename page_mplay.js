@@ -12,35 +12,41 @@ if (!document.head.querySelector('#ms_mplay')) Apps.E(`<style id='ms_mplay'>
 class MediaPlayback
 {
 	constructor (elem) {
+		this.LastTS = -1;
+		this.Duration = -1;
 		this.E = elem;
 		this.prepareLyric(elem);
 		this.prepareLoop(elem);
 		this.register();
 		this.sync(0);
 	}
+	on_timeupdate (ME) {
+		if (this.Duration<0) {
+			this.Duration = ME.duration;
+			Array.from(this.E.querySelectorAll("[data-bt]"))
+			.forEach((e)=>{
+				if (e.dataset.bt<0) e.dataset.bt=this.Duration;
+				if (e.dataset.et<0) e.dataset.et=this.Duration;
+			})
+		}
+		const ts = ME.currentTime;
+		if (ts > this.LastTS)
+			this.sync(ts);
+		this.LastTS = ts;
+	}
+	on_ended (ME) {
+  		console.log('Audio finished playing.');
+	}
 	register () {
-		this.LastTS = -1;
-		this.Duration = -1;
 		let ME = this.E.querySelector('audio') || this.E.querySelector('video');
 		if (ME.classList.contains("listening")) return;
 		ME.classList.add("listening")
-
-		ME.addEventListener('timeupdate', ()=>{
-			if (this.Duration<0) {
-				this.Duration = ME.duration;
-				Array.from(this.E.querySelectorAll("[data-bt]"))
-				.forEach((e)=>{
-					if (e.dataset.bt<0) e.dataset.bt=this.Duration;
-					if (e.dataset.et<0) e.dataset.et=this.Duration;
-				})
-			}
-			const ts = ME.currentTime;
-			if (ts > this.LastTS)
-				this.sync(ts);
-			this.LastTS = ts;
-		});
-		ME.addEventListener('ended', () => {
-  			console.log('Audio finished playing.');
+		ME.addEventListener('timeupdate', ()=>this.on_timeupdate(ME));
+		ME.addEventListener('ended', ()=>this.on_ended(ME));
+	}
+	release () {
+		[...this.E.querySelectorAll('video'),...this.E.querySelectorAll('audio')].forEach((me)=>{
+			me.pause();
 		});
 	}
 	prepareLyric (elem) {
@@ -129,7 +135,10 @@ SCRIPT.value = class extends Apps.mod_template
 	async init (elem) {
 		if (elem.classList.contains('mod_mplay')) return;
 		elem.classList.add('mod_mplay');
-		const MP = new MediaPlayback(elem);
+		this.Slide.registerPageCleaner(
+			(mp)=>mp.release(),
+			new MediaPlayback(elem)
+		);
 	}	// init
 
 };

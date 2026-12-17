@@ -115,6 +115,7 @@ class Content {
 		this.E=e;
 		this.Keywords = {};
 		this.PageIndex = [];
+		this.PageCleaner = [];
 
 		this.Xs={
 			template: new (class extends Apps.mod_template {
@@ -157,6 +158,14 @@ class Content {
 		const xs = this.Xs[mn];
 		return await xs.invoke(elem, ...args);
 	}	// call module
+
+	registerPageCleaner (cb,bo)
+	{
+		if (cb)
+			return this.PageCleaner.push({"cb":cb,"bo":bo});
+		this.PageCleaner.forEach((C)=>C.cb(C.bo));
+		this.PageCleaner=[];
+	}
 
 	find (id) // rv: Section Element
 	{	return this.E.querySelector(`section:not(.disabled)#${id}`); }
@@ -244,6 +253,8 @@ class Content {
 			if (history.replaceState)
 				history.replaceState(null, null, '#' + em.id);
 			else location.hash = '#' + em.id;
+
+			this.registerPageCleaner();
 
 			// #. Call Apps.page_load override
 			if (!force && Apps.page_load)
