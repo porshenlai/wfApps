@@ -57,15 +57,17 @@ section.fs { height:100%; border:0; border-radius:0; margin:0; padding:0; }
 
 [data-def] { display:none; }
 
-.zcs,.zcs2
+.zcs,.zcs2,.zcs3,.zcs4
 {	display:grid; grid-template-columns:repeat(2, minmax(240px,2fr)); gap:24px;
 	justify-content:space-around; padding:6px 24px; }
+.zcs3 { grid-template-columns: repeat(3, minmax(200px,1fr)); }
+.zcs4 { grid-template-columns: repeat(4, minmax(160px,1fr)); }
 .fxl
 {	display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start; }
 
 @media (max-aspect-ratio: 1/1) {
 	main { flex-flow: column nowrap; }
-	.zcs,.zcs2 { grid-template-columns: repeat(1, minmax(240px,1fr)); }
+	.zcs,.zcs2,.zcs3,.zcs4 { grid-template-columns: repeat(1, minmax(240px,1fr)); }
 }
 
 @media (min-aspect-ratio: 1.8/1) {
