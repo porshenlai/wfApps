@@ -115,7 +115,6 @@ class Content {
 		this.E=e;
 		this.Keywords = {};
 		this.PageIndex = [];
-		this.PageCleaner = [];
 
 		this.Xs={
 			template: new (class extends Apps.mod_template {
@@ -159,12 +158,34 @@ class Content {
 		return await xs.invoke(elem, ...args);
 	}	// call module
 
-	registerPageCleaner (cb,bo)
-	{
-		if (cb)
-			return this.PageCleaner.push({"cb":cb,"bo":bo});
-		this.PageCleaner.forEach((C)=>C.cb(C.bo));
-		this.PageCleaner=[];
+	getMediaPlayer (base) {
+		if (base) {
+			console.assert(base.MUrl,"Media URL not available.");
+			const type=base.MUrl.endsWith('.mp3') ? 'audio' : 'video';
+			const an=type+"Player";
+			if (!this[an]) {
+				let player = document.createElement(type),
+					source = document.createElement("source");
+				player.appendChild(source);
+				source.setAttribute('type',type+'/mpeg');
+				player.setAttribute('controls','yes');
+				player.addEventListener('timeupdate', function(evt) {
+					if (this.__handler__)
+						this.__handler__.on_timeupdate(this);
+				});
+				player.addEventListener('ended', function(evt) {
+					if (this.__handler__)
+						this.__handler__.on_ended(this);
+				});
+				this[an] = player;
+			}
+			this[an].firstChild.setAttribute("src",base.MUrl);
+			this[an].__handler__ = base;
+			return this[an];
+		} else 
+			[this.videoPlayer,this.audioPlayer].forEach((p)=>{
+				if (p) { p.pause(); p.currentTime=0; p.__handler__ = undefined; }
+			});
 	}
 
 	find (id) // rv: Section Element
@@ -254,7 +275,7 @@ class Content {
 				history.replaceState(null, null, '#' + em.id);
 			else location.hash = '#' + em.id;
 
-			this.registerPageCleaner();
+			this.getMediaPlayer();
 
 			// #. Call Apps.page_load override
 			if (!force && Apps.page_load)

@@ -11,13 +11,17 @@ if (!document.head.querySelector('#ms_mplay')) Apps.E(`<style id='ms_mplay'>
 
 class MediaPlayback
 {
-	constructor (elem) {
+	constructor (elem, url, slide) {
 		this.LastTS = -1;
 		this.Duration = -1;
 		this.E = elem;
-		this.prepareLyric(elem);
-		this.prepareLoop(elem);
-		this.register();
+		if (!elem.classList.contains('mod_mplay')) {
+			elem.classList.add('mod_mplay');
+			this.prepareLyric(elem);
+			this.prepareLoop(elem);
+		}
+		this.MUrl = url;
+		this.E.appendChild(slide.getMediaPlayer(this));
 		this.sync(0);
 	}
 	on_timeupdate (ME) {
@@ -36,18 +40,6 @@ class MediaPlayback
 	}
 	on_ended (ME) {
   		console.log('Audio finished playing.');
-	}
-	register () {
-		let ME = this.E.querySelector('audio') || this.E.querySelector('video');
-		if (ME.classList.contains("listening")) return;
-		ME.classList.add("listening")
-		ME.addEventListener('timeupdate', ()=>this.on_timeupdate(ME));
-		ME.addEventListener('ended', ()=>this.on_ended(ME));
-	}
-	release () {
-		[...this.E.querySelectorAll('video'),...this.E.querySelectorAll('audio')].forEach((me)=>{
-			me.pause();
-		});
 	}
 	prepareLyric (elem) {
 		// 歌詞元件轉換
@@ -132,13 +124,20 @@ SCRIPT.value = class extends Apps.mod_template
 		super(slide);
 	}	// constructor
 
-	async init (elem) {
-		if (elem.classList.contains('mod_mplay')) return;
-		elem.classList.add('mod_mplay');
-		this.Slide.registerPageCleaner(
-			(mp)=>mp.release(),
-			new MediaPlayback(elem)
-		);
+	mediaCommand(elem, cmd, ...args) {
+		const me = elem.querySelector('audio') || elem.querySelector('video');
+		me[cmd](args);
+	}
+
+	getMediaTag (elem) {
+		elem = Apps.E(elem).trace('.mod_mplay');
+		return elem.querySelector('audio') || elem.querySelector('video');
+	}
+	play (elem,...args) { this.getMediaTag(elem).play(); }
+	pause (elem,...args) { this.getMediaTag(elem).pause(); }
+
+	async init (elem, ...args) {
+		new MediaPlayback(elem, args.join(':'), this.Slide)
 	}	// init
 
 };
