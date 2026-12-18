@@ -26,11 +26,12 @@ class MediaPlayback
 	}
 	on_timeupdate (ME) {
 		if (this.Duration<0) {
+			console.log("DUR:",ME.duration);
 			this.Duration = ME.duration;
 			Array.from(this.E.querySelectorAll("[data-bt]"))
 			.forEach((e)=>{
-				if (e.dataset.bt<0) e.dataset.bt=this.Duration;
-				if (e.dataset.et<0) e.dataset.et=this.Duration;
+				if (e.dataset.bt==='$') e.dataset.bt=this.Duration;
+				if (e.dataset.et==='$') e.dataset.et=this.Duration;
 			})
 		}
 		const ts = ME.currentTime;
