@@ -129,7 +129,7 @@ table.nvtable, table.nv
 table.nv thead th, table.nv thead td
 { border-bottom:4px solid black; padding:0 2px; text-align:center; vertical-align:middle; }
 table.nvtable tbody th, table.nv tbody th
-{ border:0; padding:0 2px; text-align:right; vertical-align:middle; }
+{ border:0; padding:0 2px; text-align:right; vertical-align:top; }
 table.nvtable tbody td, table.nv tbody td
 { border:0; padding:0 4px; border-bottom:1px solid silver; text-align:left; vertical-align:top; }
 
