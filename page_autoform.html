@@ -12,7 +12,8 @@
 
 <section>
 	<h2>課程資訊</h2>
-	<div data-xl='autoform:pre'>
+	<pre id='profile' data-xl='data:page_autoform.json'></pre>
+	<div data-xl='autoform:#profile'>
 		<table align='center' class='nvtable' width='95%'><tbody>
 			<tr><th>科目名稱:</th><td data-v='text:科目名稱'></td></tr>
 			<tr><th>學分:</th><td data-v='text:學分'></td></tr>
@@ -23,21 +24,23 @@
 			<tr><th>線上教室:</th><td><a data-v='attr:href:Google教室'>Google Classroom</a></td></tr>
 			<tr><th>線上會議:</th><td><a data-v='attr:href:Google會議'>Google Meet</a></td></tr>
 			<tr><th>課程群組:</th><td><a data-v='attr:href:Line群組'>Line</a></td></tr>
-			<tr><th>輔導證照:</th><td data-c='foreach:輔導證照'>
-				<a data-v='attr:href:U'><div data-v='text:N'></div></a>
-			</td></tr>
-			<tr><th>輔導競賽:</th><td data-c='foreach:輔導競賽'>
-				<a data-v='attr:href:U'><div data-v='text:N'></div></a>
-			</td></tr>
-			<tr><th>成績比率:</th><td data-c='kvs:成績比率'>
+			<tr><th>輔導證照:</th><td data-c='ss:輔導證照'><div data-v='text:_v_'></div></td></tr>
+			<tr><th>輔導競賽:</th><td data-c='ss:輔導競賽'><div data-v='text:_v_'></div></td></tr>
+			<tr><th style='vertical-align:top'>成績比率:</th><td data-c='kvs:成績比率'>
 				<div>
 					<span data-v='text:_k_'></span>
 					<span data-v='text:_v_'></span>
 				</div>
 			</td></tr>
 		</tbody></table>
-		<pre data-xl='data:page_autoform.json'></pre>
 	</div>
+</section>
+
+<section>
+	<h2>關鍵字</h2>
+	<div data-xl='autoform:#profile'>
+		<ul data-c='ss:關鍵字'><li data-v='text:_v_'></li></ul>
+	<div>
 </section>
 
 </body>

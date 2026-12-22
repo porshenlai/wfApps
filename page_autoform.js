@@ -14,11 +14,12 @@ SCRIPT.value=class extends Apps.mod_template {
 			doc = doc.startsWith('#') ?
 				document.getElementById(doc.substr(1)) :
 				elem.querySelector(doc) ;
-			const mn = doc.dataset.xl || doc.dataset.x;
-			if (mn.startsWith('data:')) {
+			if ((doc.dataset.xl || doc.dataset.x || "").startsWith('data:'))
 				await this.Slide.call_module(doc);
+			if (doc.innerHTML) {
+				doc.classList.add('hide');
 				doc = JSON.parse(doc.innerHTML);
-			}else doc = {};
+			} else doc = {};
 		}
 		Apps.E(elem).put(doc);
 	}
