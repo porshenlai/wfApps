@@ -34,20 +34,47 @@
 	<textarea class='hide' style='width:100%;white-space:nowrap;overflow:auto;' rows='1'></textarea>
 </div>
 
-<section class='page col'>
-	<div style='text-align:center'>
-		<div class='h1'>pStyle Page</div>
-		<div class='h3'>the Tutorial</div>
+<section id='page_data'>
+	<h2>資料 (data)</h2>
+	<div data-xl='code' style='font-size:16px;'>&lt;pre data-xl='data:網址' id='標籤'&gt;&lt;/div&gt;</div>
+	<div id="標籤" data-xl='data:testdata.json'></div>
+</section>
+
+<section id='page_autoform'>
+	<h2>自動表單 (autoform)</h2>
+	<div data-xl='code' style='font-size:16px;'>
+&lt;div data-xl='autoform:#標籤'&gt;
+	&lt;table align='center' class='nvtable' width='95%'&gt;&lt;tbody&gt;
+		&lt;tr&gt;&lt;th&gt;科目名稱：&lt;/th&gt;
+			&lt;td data-v='text:科目名稱'&gt;&lt;/td&gt;&lt;/tr&gt;
+		&lt;tr&gt;&lt;th&gt;線上教室：&lt;/th&gt;
+			&lt;td&gt;&lt;a data-v='attr:href:Google教室'&gt;Google&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+		&lt;tr&gt;&lt;th&gt;成績比率：&lt;/th&gt;
+			&lt;td data-c='kvs:成績比率'&gt;
+				&lt;div&gt;&lt;span data-v='text:_k_'&gt;&lt;/span&gt;&lt;span data-v='text:_v_'&gt;&lt;/span&gt;&lt;/div&gt;
+			&lt;/td&gt;&lt;/tr&gt;
+		&lt;tr&gt;&lt;th&gt;關鍵字：&lt;/th&gt;
+			&lt;td data-c='ss:關鍵字'&gt;
+				&lt;div data-v='text:_v_'&gt;&lt;/div&gt;
+			&lt;/td&gt;&lt;/tr&gt;
+	&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;
 	</div>
-	<br/>
-	<div class='frame'>
-		<div><em><a href='mailto:porshenlai@gmail.com'>Lai, Porshen</a></em></div>
-		<div><em>Department of Finance</em></div>
-		<div><em>Chihlee University of Technology</em></div>
+	<div data-xl='autoform:#標籤'>
+		<table align='center' class='nvtable' width='95%'><tbody>
+			<tr><th>科目名稱：</th><td data-v='text:科目名稱'></td></tr>
+			<tr><th>線上教室：</th><td><a data-v='attr:href:Google教室'>Google</a></td></tr>
+			<tr><th>成績比率：</th><td data-c='kvs:成績比率'>
+				<div><span data-v='text:_k_'></span><span data-v='text:_v_'></span></div>
+			</td></tr>
+			<tr><th>關鍵字：</th><td data-c='ss:關鍵字'>
+				<div data-v='text:_v_'></div>
+			</td></tr>
+		</tbody></table>
 	</div>
 </section>
 
-<section id='PAGEID' class='fs' data-style='bg::https://porshenlai.github.io/res/cyberpiers.jpg'>
+<section id='layout' class='fs' data-style='bg::https://porshenlai.github.io/res/cyberpiers.jpg'>
 	<table border='1' style='width:100%;height:100%;'><tr><th>
 		<div class='yellow'>Fullscreen Layout</div>
 		<div class='white'>
@@ -198,11 +225,6 @@
 </div></li>
 <li>TEST</li>
 </ul></div>
-</section>
-
-<section>
-	<h2>Import Calculator</h2>
-	<div data-xl='import:Tools/Calc.html'></div>
 </section>
 
 <section class='page col'><h2>管道</h2><!--{{{-->

@@ -14,7 +14,7 @@ SCRIPT.value=class extends Apps.mod_template {
 		elem.Loading = new Promise(function(_or_,_oe_){ or=_or_; oe=_oe_; });
 		doc = await Apps.D({}).fetch(doc);
 		elem.innerHTML = JSON.stringify(doc);
-		elem.classList.add('mod_data','hide');
+		elem.classList.add('mod_data');
 		delete elem.Loading ;
 		or();
 	}
