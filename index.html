@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-	window.Apps = { // {{{
+	window.Apps = {
 		before_load: function (slide, doc) {
 			Array.from(doc.querySelectorAll('.sample')).forEach(
 				(sm)=>(sm.dataset.source=sm.innerHTML)
@@ -23,7 +23,7 @@
 				btn.parentNode.querySelector('textarea').classList.toggle('hide');
 			} catch(x) { console.log(x); }
 		}
-	};	// }}}
+	};
 </script>
 <script src="page.js"></script>
 </head>
@@ -37,7 +37,7 @@
 <section id='page_data'>
 	<h2>資料 (data)</h2>
 	<div data-xl='code' style='font-size:16px;'>&lt;pre data-xl='data:網址' id='標籤'&gt;&lt;/div&gt;</div>
-	<div id="標籤" data-xl='data:testdata.json'></div>
+	<div id="標籤" data-xl='data:json:testdata.json'></div>
 </section>
 
 <section id='page_autoform'>
@@ -74,6 +74,20 @@
 	</div>
 </section>
 
+<section id='page_data_csv'>
+	<h2>CSV 自動表單</h2>
+	<div data-xl='autoform:pre'>
+		<pre data-xl='data:csv'>
+1,2,3
+"A","B","C"
+"X","Y","Z"
+7,8,9
+		</pre>
+		<table><tbody data-c='ss:'><tr data-c='ss:'><td data-v='text:'></td></tr></tbody></table>
+		</table>
+	</div>
+</section>
+
 <section id='page_quiz'>
 	<h2>問答 (page_quiz)</h2>
 	<div data-xl='quiz:s'>
@@ -105,7 +119,41 @@
 	</div>
 </section>
 
-<section class='page col'>
+<section id='page_math'>
+	<h2>數學 (page_math)</h2>
+	<div data-xl='code'>
+&lt;div data-xl='math'&gt;
+	\$\alpha_1^8 \leftarrow \frac{\rho}{\sigma}\$
+&lt;/div&gt;
+	</div>
+	<div data-xl='math'>
+		$\alpha_1^8 \leftarrow \frac{\rho}{\sigma}$
+	</div>
+</section>
+
+<section id='page_card'>
+	<h2>卡片 (page_card)</h2>
+	<div data-xl="code">
+&lt;div data-xl="card"&gt;
+	&lt;div class='front col'&gt;
+		&lt;div&gt;請問老師的名字是 ?&lt;/div&gt;
+	&lt;/div&gt;
+	&lt;div class='back col'&gt;
+		&lt;div&gt;Porshen Lai&lt;/div&gt;
+	&lt;/div&gt;
+&lt;/div&gt;
+	</div>
+	<div data-xl="card">
+		<div class='front col'>
+			<div>請問老師的名字是 ?</div>
+		</div>
+		<div class='back col'>
+			<div>Porshen Lai</div>
+		</div>
+	</div>
+</section>
+
+<section id='page_mplay' class='page col'>
 	<h2>媒體播放 (mplay) &rArr; ♫ Audio Sample</h2>
 	<div data-xl='mplay:https://d245ybadqo9pv4.cloudfront.net/地端專題-雲霧地.mp3' class='fill'>
 		<pre data-type='lyric' data-music-style="chill pop, indie folk, mid-tempo, smooth acoustic guitar, warm piano, soft rhythmic drums, friendly male vocal, relaxed, soothing, thoughtful atmosphere">
@@ -174,12 +222,20 @@
 	</div>
 </section>
 
-<section>
-	<h2>BYE BYE</h2>
-</section>
-
-</body>
-</html>
+<section id="ID">
+	<h2>控制器</h2>
+	<ul>
+		<li><button data-h='go:prev'>上一頁</button>
+			<div data-xl='code'>&lt;... data-h='go:prev'&gt;</div></li>
+		<li><button data-h='go:next'>下一頁</button>
+			<div data-xl='code'>&lt;... data-h='go:next'&gt;</div></li>
+		<li><button data-h='go:#page_mplay'>跳至 #ID 頁</button>
+			<div data-xl='code'>&lt;... data-h='go:#標籤&gt;</div></li>
+		<li><button data-h='fullscreen:section'>切換全螢幕</button>
+			<div data-xl='code'>&lt;... data-h='fullscreen:section'&gt;</div></li>
+		<li><button data-h='set:Overlay:menu'>顯示選單</button>
+			<div data-xl='code'>&lt;... data-h='set:Overlay:menu'&gt;</div></li>
+	</ul>
 </section>
 
 <section id='layout' class='fs' data-style='bg::https://porshenlai.github.io/res/cyberpiers.jpg'>
@@ -192,7 +248,8 @@
 	</tr></table>
 </section>
 
-<section class='page col'><h2>播放模式 (Play Mode)</h2><!--{{{-->
+<section>
+	<h2>播放模式 (Play Mode)</h2>
 	<table class='std'><thead>
 		<tr><th>號碼</th><th>名稱</th><th>描述</th><tr>
 	</thead><tbody>
@@ -209,21 +266,6 @@
 			<div>- 頁面單獨顯示</div>
 		</td></tr>
 	</tbody></table>
-</section><!--}}}-->
-
-<section class='page col'>
-	<h2>頁面切換</h2>
-	<div data-xl='template:原始碼'></div>
-	<div class='sample fill'>
-		<h3>往前</h3>
-		<button data-h='go:prev'>&lt;... data-h='go:prev'&gt;</button>
-		<h3>往後</h3>
-		<button data-h='go:next'>&lt;... data-h='go:next'&gt;</button>
-		<h3>前往指定 ID 頁面</h3>
-		<button data-h='go:#PAGEID'>&lt;... data-h='go:#PAGEIID&gt;</button>
-		<h3>切換全螢幕</h3>
-		<button data-h='fullscreen:section'>&lt;... data-h='fullscreen:section'&gt;</button>
-	</div>
 </section>
 
 <section class='page col'><h2>排版 - 頁面切版</h2><!--{{{-->

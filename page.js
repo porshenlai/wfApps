@@ -205,7 +205,12 @@ class Content {
 				k=parseInt(k);
 			else {
 				if (k.startsWith('#')) k=k.substring(1);
-				return this.indexOf(k)+1;
+				let pn = this.indexOf(k);
+				if (pn<0) {
+					pn = new Error(`Page not found: ${k}`);
+					throw(pn);
+				}
+				return pn+1;
 			}
 		}
 		return k;
@@ -610,9 +615,12 @@ class Player
 	}	// link
 
 	go (target, dft_url) {
-		if (document.querySelector(target))
-			return this.PageNumber=target;
-		else if (dft_url) location.replace(dft_url);
+		try {
+			this.PageNumber = target;
+		} catch (x) {
+			console.log("Exception: ", x);
+			if (dft_url) location.replace(dft_url);
+		}
 	}	// go
 
 	sw (TK) {
