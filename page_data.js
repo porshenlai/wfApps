@@ -1,5 +1,13 @@
 (function(SCRIPT){
 
+function getCSValue (s) {
+	s = s.trim();
+	if (s[0]==='"' || s[1]==="'") {
+	}
+	return [v,s];
+}
+
+
 SCRIPT.value=class extends Apps.mod_template {
 	constructor (slide) {
 		super(slide);
@@ -8,7 +16,20 @@ SCRIPT.value=class extends Apps.mod_template {
 	}
 
 	decode_csv (s, sep=',') {
-		return [[1,2,3],["A","B","C"]];
+		let doc=[], row=[];
+		while (s) {
+			let j=s.indexOf(sep), i=s.indexOf('\n'), x;
+			if (j<0) j=s.length;
+			if (i<0) i=s.length;
+			x = i<j ? i : j;
+			row.push(s.substr(0,x).trim());
+			s = s.substr(x+1);
+			if (i<j) {
+				doc.push(row);
+				row = [];
+			}
+		}
+		return doc;
 	}
 
 	async decode (elem) {
