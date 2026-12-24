@@ -12,6 +12,17 @@ const Apps = {
 mod_template: class {
 	constructor (slide) { this.Slide=slide; }
 	async __init__ (elem) { }
+	async __getInput__ (elem, qs) {
+		if ('string'===typeof(qs)) {
+			qs = qs.startsWith('#') ?
+				document.getElementById(qs.substr(1)) :
+				elem.querySelector(qs) ;
+			if ((qs.dataset.xl || qs.dataset.x || "").startsWith('data:'))
+				await this.Slide.call_module(qs);
+		}
+		qs.classList.add('hide');
+		return await this.Slide.call_module(qs,"data","decode");
+	}
 	async init (elem) { }
 	async configure () { return '<div>Nothing HERE !!!</div>'; }
 	async invoke (elem, fn, ...args) {

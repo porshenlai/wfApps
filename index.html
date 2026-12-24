@@ -76,7 +76,7 @@
 
 <section id='page_data_csv'>
 	<h2>CSV 自動表單</h2>
-	<div data-xl='code'>
+	<div data-xl='code' style='font-size:72%'>
 &lt;div data-xl='autoform:pre'&gt;
 	&lt;pre data-type='csv'&gt;
 123,234,345
@@ -239,6 +239,46 @@
 * 第二項
 * 第三項</pre>
 	</div>
+	<div data-xl='code' style='font-size:72%'>
+&lt;div data-xl='markdown:pre'&gt;
+	&lt;pre&gt;
+## Markdown 擴充
+* 第一項
+* 第二項
+* 第三項
+	&lt;/pre&gt;
+&lt;/div&gt;
+	</div>
+</section>
+
+<section id='page_mermaid'>
+	<h2>Mermaid in Page</h2>
+	<!--div data-h='install:mermaid' <button>Render</button> -->
+	<div data-xl='mermaid:pre'>
+		<pre>flowchart TD
+	A{下大雨} -->|YES| C[停賽]
+	A -->|NO| B
+	B{颳大風} -->|YES| D[停賽]
+	B -->|NO| E[比賽]
+</pre>
+	</div>
+</div>
+</section>
+
+<section>
+<h2>Mermaid in Dialog</h2>
+<button data-h='play:決策樹:mermaid:&this'>Mermaid
+	<textarea class='hide' data-v='value:raw'>flowchart TD
+A{下大雨} -->|YES| C[停賽]
+A -->|NO| B
+B{颳大風} -->|YES| D[停賽]
+B -->|NO| E[比賽]
+</textarea>
+</button>
+</section>
+
+</body>
+</html>
 </section>
 
 <section>

@@ -21,21 +21,8 @@ SCRIPT.value=class extends Apps.mod_template {
 	async init (elem, qs) {
 		if (elem.classList.contains('mod_marked')) return;
 		elem.classList.add('mod_marked');
-		
-		if ('string'===typeof(qs)) {
-			qs = qs.startsWith('#') ?
-				document.getElementById(qs.substr(1)) :
-				elem.querySelector(qs) ;
-		}
-		elem.innerHTML = this.marked.parse(qs.innerHTML);
-/*
-		if (!code)
-			code = await Apps.Ns.resolve('data', elem).get();
-		Apps.E(elem).replace(await (async (e)=>{
-			e.innerHTML = this.marked.parse(code);
-			return e;
-		})(document.createElement("div")));
-*/
+
+		elem.innerHTML = this.marked.parse(await this.__getInput__(elem,qs));
 	}
 };
 

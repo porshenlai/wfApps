@@ -18,20 +18,18 @@ SCRIPT.value=class extends Apps.mod_template {
 		});
 		this.mermaid = window.mermaid;
 	}
-	async init (elem, code) {
+	async init (elem, qs) {
 		if (elem.classList.contains('mod_mermaid')) return;
 		elem.classList.add('mod_mermaid');
-
-		if (!code)
-			code = await Apps.Ns.resolve('data', elem).get();
-
-		try{
-			elem.innerHTML='<span>Rendering ...</span>';
+		let code = await this.__getInput__(elem, qs);
+		elem.innerHTML='<span>Rendering ...</span>';
+		try {
+			code=code.replaceAll('&gt;','>');
 			elem.innerHTML=(await this.mermaid.render('graphDiv_'+(new Date()).getTime().toString(36), code)).svg;
-		}catch(x){ console.log(x); }
 
-		const svg = elem.querySelector('svg');
-		if (svg && svg.style.maxWidth) svg.style.maxWidth='';
+			const svg = elem.querySelector('svg');
+			if (svg && svg.style.maxWidth) svg.style.maxWidth='';
+		} catch(x) { console.log(x); }
 	}
 };
 
