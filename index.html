@@ -37,7 +37,7 @@
 <section id='page_data'>
 	<h2>資料 (data)</h2>
 	<div data-xl='code' style='font-size:16px;'>&lt;pre data-xl='data:網址' id='標籤'&gt;&lt;/div&gt;</div>
-	<div id="標籤" data-xl='data:json:testdata.json'></div>
+	<div id="標籤" data-xl='data:testdata.json'></div>
 </section>
 
 <section id='page_autoform'>
@@ -76,15 +76,25 @@
 
 <section id='page_data_csv'>
 	<h2>CSV 自動表單</h2>
+	<div data-xl='code'>
+&lt;div data-xl='autoform:pre'&gt;
+	&lt;pre data-type='csv'&gt;
+1,2,3
+"A","B","C"
+"X","Y","Z"
+7,8,9
+	&lt;/pre&gt;
+	&lt;table border='1'&gt;&lt;tbody data-c='ss:'&gt;&lt;tr data-c='ss:_v_'&gt;&lt;td data-v='text:_v_'&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;
+	</div>
 	<div data-xl='autoform:pre'>
-		<pre data-xl='data:csv'>
+		<pre data-type='csv'>
 1,2,3
 "A","B","C"
 "X","Y","Z"
 7,8,9
 		</pre>
-		<table><tbody data-c='ss:'><tr data-c='ss:'><td data-v='text:'></td></tr></tbody></table>
-		</table>
+		<table border='1'><tbody data-c='ss:'><tr data-c='ss:_v_'><td data-v='text:_v_'></td></tr></tbody></table>
 	</div>
 </section>
 

@@ -17,8 +17,8 @@ SCRIPT.value=class extends Apps.mod_template {
 			if ((doc.dataset.xl || doc.dataset.x || "").startsWith('data:'))
 				await this.Slide.call_module(doc);
 			if (doc.innerHTML) {
-				//doc.classList.add('hide');
-				doc = JSON.parse(doc.innerHTML);
+				doc.classList.add('hide');
+				doc = await this.Slide.call_module(doc,"data","decode");
 			} else doc = {};
 		}
 		Apps.E(elem).put(doc);

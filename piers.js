@@ -273,11 +273,12 @@ class E {
 					if (t === 'kvs') {
 						let r=[],k;
 						for(k in v)
-							r.push( 'object' === typeof(val[k])
-								? Object.assign({_k_:k},val[k])
-								: {_k_:k,_v_:v[k]} ) ;
+							r.push( 'object' === typeof(val[k]) ? Object.assign({_k_:k},val[k]) : {_k_:k,_v_:v[k]} );
 						v = r;
-					} else if (t === 'ss') v = Array.isArray(v) ? v.map((s)=>({_v_:s})) : [v];
+					} else
+					if (t === 'ss') {
+						v = Array.isArray(v) ? v.map((s)=>({_v_:s})) : [v];
+					}
 					if(v)
 						v.forEach((v,x) => {
 							const te = i.template.cloneNode(true);
@@ -348,8 +349,8 @@ class D {
 			if(Object.keys(this.D).length>0)
 				Object.update(this.D,d);
 			else this.D = d;
-			return this.D;
 		}
+		return this.D;
 	}
 
 	// await (new D({"url":"網址","payload":{負載}})).request(R)
