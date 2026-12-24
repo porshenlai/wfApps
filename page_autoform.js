@@ -1,5 +1,16 @@
 (function(SCRIPT){
 
+function getInput (elem, qs) {
+	if ('string'===typeof(qs)) {
+		qs = qs.startsWith('#') ?
+			document.getElementById(qs.substr(1)) :
+			elem.querySelector(qs) ;
+		if ((qs.dataset.xl || qs.dataset.x || "").startsWith('data:'))
+			await this.Slide.call_module(doc);
+	}
+	return qs.innerHTML;
+}
+
 SCRIPT.value=class extends Apps.mod_template {
 	constructor (slide) {
 		super(slide);
