@@ -1,10 +1,30 @@
 (function(SCRIPT){
 
-function getCSValue (s) {
-	s = s.trim();
-	if (s[0]==='"' || s[1]==="'") {
+function findAny (s, sep=',\n') {
+	let min = s.length, c;
+	for (let p of sep) {
+		c = s.indexOf(p);
+		if (c>=0 && c<min) min = c;
 	}
-	return [v,s];
+	return min;
+}
+function getValue (s) {
+	let v = '', k = undefined;
+	s = s.trim();
+	if (s[0]==='"' || s[0]==="'") {
+		let c = 1+findAny(s.substr(1), s[0]);
+		v = s.substr(1, c-1);
+		s = s.substr(c+1);
+		c = findAny(s, ',\t\n');
+		k = s[c];
+		s = s.substr(c+1);
+	} else {
+		let c = findAny(s, ',\t\n');
+		v = s.substr(0, c).trim();
+		k = s[c];
+		s = s.substr(c+1);
+	}
+	return [v,s,(k||'\n')==='\n'];
 }
 
 
@@ -15,18 +35,14 @@ SCRIPT.value=class extends Apps.mod_template {
 	async __init__ (elem) {
 	}
 
-	decode_csv (s, sep=',') {
-		let doc=[], row=[];
+	decode_csv (s) {
+		let doc=[], row=[], v,k;
 		while (s) {
-			let j=s.indexOf(sep), i=s.indexOf('\n'), x;
-			if (j<0) j=s.length;
-			if (i<0) i=s.length;
-			x = i<j ? i : j;
-			row.push(s.substr(0,x).trim());
-			s = s.substr(x+1);
-			if (i<j) {
+			[v,s,k] = getValue(s);
+			row.push(v);
+			if (k) {
 				doc.push(row);
-				row = [];
+				row=[];
 			}
 		}
 		return doc;
